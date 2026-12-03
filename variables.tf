@@ -33,6 +33,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.synapse_linked_services : (
+        contains(["AmazonMWS", "AmazonRdsForOracle", "AmazonRdsForSqlServer", "AmazonRedshift", "AmazonS3", "AzureBatch", "AzureBlobFS", "AzureBlobStorage", "AzureDataExplorer", "AzureDataLakeAnalytics", "AzureDataLakeStore", "AzureDatabricks", "AzureDatabricksDeltaLake", "AzureFileStorage", "AzureFunction", "AzureKeyVault", "AzureML", "AzureMLService", "AzureMariaDB", "AzureMySql", "AzurePostgreSql", "AzureSqlDW", "AzureSqlDatabase", "AzureSqlMI", "AzureSearch", "AzureStorage", "AzureTableStorage", "Cassandra", "CommonDataServiceForApps", "Concur", "CosmosDb", "CosmosDbMongoDbApi", "Couchbase", "CustomDataSource", "Db2", "Drill", "Dynamics", "DynamicsAX", "DynamicsCrm", "Eloqua", "FileServer", "FtpServer", "GoogleAdWords", "GoogleBigQuery", "GoogleCloudStorage", "Greenplum", "HBase", "HDInsight", "HDInsightOnDemand", "HttpServer", "Hdfs", "Hive", "Hubspot", "Impala", "Informix", "Jira", "LinkedService", "Magento", "MariaDB", "Marketo", "MicrosoftAccess", "MongoDb", "MongoDbAtlas", "MongoDbV2", "MySql", "Netezza", "OData", "Odbc", "Office365", "Oracle", "OracleServiceCloud", "Paypal", "Phoenix", "PostgreSql", "Presto", "QuickBooks", "Responsys", "RestService", "SqlServer", "Salesforce", "SalesforceMarketingCloud", "SalesforceServiceCloud", "SapBW", "SapCloudForCustomer", "SapEcc", "SapHana", "SapOpenHub", "SapTable", "ServiceNow", "Sftp", "SharePointOnlineList", "Shopify", "Snowflake", "Spark", "Square", "Sybase", "Teradata", "Vertica", "Web", "Xero", "Zoho"], v.type)
+      )
+    ])
+    error_message = "must be one of: AmazonMWS, AmazonRdsForOracle, AmazonRdsForSqlServer, AmazonRedshift, AmazonS3, AzureBatch, AzureBlobFS, AzureBlobStorage, AzureDataExplorer, AzureDataLakeAnalytics, AzureDataLakeStore, AzureDatabricks, AzureDatabricksDeltaLake, AzureFileStorage, AzureFunction, AzureKeyVault, AzureML, AzureMLService, AzureMariaDB, AzureMySql, AzurePostgreSql, AzureSqlDW, AzureSqlDatabase, AzureSqlMI, AzureSearch, AzureStorage, AzureTableStorage, Cassandra, CommonDataServiceForApps, Concur, CosmosDb, CosmosDbMongoDbApi, Couchbase, CustomDataSource, Db2, Drill, Dynamics, DynamicsAX, DynamicsCrm, Eloqua, FileServer, FtpServer, GoogleAdWords, GoogleBigQuery, GoogleCloudStorage, Greenplum, HBase, HDInsight, HDInsightOnDemand, HttpServer, Hdfs, Hive, Hubspot, Impala, Informix, Jira, LinkedService, Magento, MariaDB, Marketo, MicrosoftAccess, MongoDb, MongoDbAtlas, MongoDbV2, MySql, Netezza, OData, Odbc, Office365, Oracle, OracleServiceCloud, Paypal, Phoenix, PostgreSql, Presto, QuickBooks, Responsys, RestService, SqlServer, Salesforce, SalesforceMarketingCloud, SalesforceServiceCloud, SapBW, SapCloudForCustomer, SapEcc, SapHana, SapOpenHub, SapTable, ServiceNow, Sftp, SharePointOnlineList, Shopify, Snowflake, Spark, Square, Sybase, Teradata, Vertica, Web, Xero, Zoho"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.synapse_linked_services : (
         v.description == null || (length(v.description) > 0)
       )
     ])
@@ -46,6 +54,6 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
