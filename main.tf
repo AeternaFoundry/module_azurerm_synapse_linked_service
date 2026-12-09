@@ -17,5 +17,15 @@ resource "azurerm_synapse_linked_service" "synapse_linked_services" {
       parameters = integration_runtime.value.parameters
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
